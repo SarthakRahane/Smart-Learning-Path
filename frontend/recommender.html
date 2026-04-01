@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Project Recommender — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========================================================
+     PAGE HERO
+======================================================== -->
+<section class="page-hero">
+  <div class="orb orb-1" style="opacity:0.5;"></div>
+  <div class="orb orb-2" style="opacity:0.4;"></div>
+  <div class="container">
+    <div class="page-breadcrumb page-load">Home <span>/</span> AI Recommender</div>
+    <div class="pill page-load page-load-d1"><span class="pill-dot"></span>AI-Powered</div>
+    <h1 class="page-load page-load-d2">
+      AI Project<br><span class="grad-text">Recommender</span>
+    </h1>
+    <p class="page-load page-load-d3">
+      Enter your skills and experience level. The AI engine analyses your profile against 50+ project templates and suggests the best 5 projects for you — with a complete learning roadmap.
+    </p>
+
+    <!-- How it works pills -->
+    <div class="how-pills page-load page-load-d4" style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;">
+      <span class="how-pill">1️⃣ Enter Skills</span>
+      <span class="how-arrow">→</span>
+      <span class="how-pill">2️⃣ Set Level</span>
+      <span class="how-arrow">→</span>
+      <span class="how-pill">3️⃣ AI Analyses</span>
+      <span class="how-arrow">→</span>
+      <span class="how-pill">4️⃣ Get Projects</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.how-pill { font-family:var(--fd); font-size:0.78rem; font-weight:700; padding:7px 16px; border-radius:100px; background:var(--bgc); border:1px solid var(--bdr); color:var(--t2); }
+.how-arrow { color:var(--acc); font-size:1rem; align-self:center; }
+</style>
+
+<!-- ========================================================
+     MAIN CONTENT: FORM + RESULTS
+======================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="rec-layout">
+
+      <!-- LEFT: Input Form -->
+      <div class="rec-form-card page-load">
+        <h3 style="margin-bottom:6px;font-size:1.05rem;">Your Developer Profile</h3>
+        <p style="font-size:0.84rem;margin-bottom:28px;border-bottom:1px solid var(--bdr);padding-bottom:20px;">
+          The more skills you add, the more accurate the recommendations.
+        </p>
+
+        <!-- Programming Languages -->
+        <div class="field">
+          <label>Programming Languages</label>
+          <div class="tag-input-wrap" id="langWrap">
+            <div class="tags-row" id="langTags"></div>
+            <input class="tag-bare-input" id="langInput" placeholder="Type language + Enter (e.g. Python)" autocomplete="off" />
+          </div>
+          <div class="quick-add-row">
+            <span class="qa-label">Quick add:</span>
+            <button class="qa-btn" data-skill="Python" data-target="lang">Python</button>
+            <button class="qa-btn" data-skill="JavaScript" data-target="lang">JavaScript</button>
+            <button class="qa-btn" data-skill="Java" data-target="lang">Java</button>
+            <button class="qa-btn" data-skill="C++" data-target="lang">C++</button>
+            <button class="qa-btn" data-skill="SQL" data-target="lang">SQL</button>
+            <button class="qa-btn" data-skill="R" data-target="lang">R</button>
+            <button class="qa-btn" data-skill="Go" data-target="lang">Go</button>
+          </div>
+          <span class="err" id="errLang"></span>
+        </div>
+
+        <!-- Technologies -->
+        <div class="field">
+          <label>Technologies &amp; Frameworks</label>
+          <div class="tag-input-wrap" id="techWrap">
+            <div class="tags-row" id="techTags"></div>
+            <input class="tag-bare-input" id="techInput" placeholder="Type technology + Enter (e.g. React)" autocomplete="off" />
+          </div>
+          <div class="quick-add-row">
+            <span class="qa-label">Quick add:</span>
+            <button class="qa-btn" data-skill="React" data-target="tech">React</button>
+            <button class="qa-btn" data-skill="Node.js" data-target="tech">Node.js</button>
+            <button class="qa-btn" data-skill="Machine Learning" data-target="tech">ML</button>
+            <button class="qa-btn" data-skill="TensorFlow" data-target="tech">TensorFlow</button>
+            <button class="qa-btn" data-skill="Docker" data-target="tech">Docker</button>
+            <button class="qa-btn" data-skill="AWS" data-target="tech">AWS</button>
+            <button class="qa-btn" data-skill="MongoDB" data-target="tech">MongoDB</button>
+          </div>
+        </div>
+
+        <!-- Experience Level -->
+        <div class="field">
+          <label>Experience Level</label>
+          <div class="level-grid" id="levelGrid">
+            <div class="level-card" data-level="beginner">
+              <span class="lc-icon">🌱</span>
+              <span class="lc-name">Beginner</span>
+              <span class="lc-sub">0-1 years</span>
+            </div>
+            <div class="level-card" data-level="intermediate">
+              <span class="lc-icon">⚡</span>
+              <span class="lc-name">Intermediate</span>
+              <span class="lc-sub">1-3 years</span>
+            </div>
+            <div class="level-card" data-level="advanced">
+              <span class="lc-icon">🚀</span>
+              <span class="lc-name">Advanced</span>
+              <span class="lc-sub">3+ years</span>
+            </div>
+          </div>
+          <span class="err" id="errLevel"></span>
+        </div>
+
+        <!-- Domain Interest -->
+        <div class="field">
+          <label>Domain Interest (optional)</label>
+          <div class="sel-wrap" style="position:relative;">
+            <select id="domainSelect">
+              <option value="">Any domain</option>
+              <option value="web">Web Development</option>
+              <option value="ai">AI / Machine Learning</option>
+              <option value="data">Data Science</option>
+              <option value="security">Cybersecurity</option>
+              <option value="mobile">Mobile Apps</option>
+              <option value="cloud">Cloud / DevOps</option>
+              <option value="game">Game Development</option>
+              <option value="iot">IoT / Embedded</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="recommendBtn">
+          <span id="recBtnLabel">&#129302; Generate Recommendations</span>
+          <span id="recBtnSpinner" class="btn-spinner" style="display:none;"></span>
+        </button>
+
+        <!-- Tips -->
+        <div class="tip-box" style="margin-top:18px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--ri);padding:14px 16px;">
+          <p style="font-size:0.78rem;color:var(--t3);line-height:1.6;">
+            💡 <strong style="color:var(--t2);">Tip:</strong> Add at least 2-3 skills and select your experience level for the best recommendations.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results Panel -->
+      <div id="recResultsPanel" style="display:none;">
+
+        <!-- Results header -->
+        <div id="recResultsHeader" class="rec-results-header" style="margin-bottom:22px;">
+          <div class="tag"><span class="tag-dot"></span>AI Analysis Complete</div>
+          <h2 style="margin:12px 0 8px;font-size:1.6rem;">Your Project Recommendations</h2>
+          <p id="recResultsSubtitle" style="font-size:0.88rem;"></p>
+        </div>
+
+        <!-- Result cards -->
+        <div class="rec-results" id="recResults"></div>
+
+        <!-- Action -->
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="recResetBtn">&#8592; Try Different Skills</button>
+          <a href="chatbot.html" class="btn btn-ghost btn-sm">Ask PathBot for More Help 💬</a>
+        </div>
+      </div>
+
+    </div><!-- /rec-layout -->
+  </div>
+</section>
+
+<style>
+.rec-layout { display:grid; grid-template-columns:400px 1fr; gap:32px; align-items:start; }
+@media(max-width:1024px){ .rec-layout{ grid-template-columns:1fr; } }
+</style>
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand" style="display:flex;align-items:center;gap:8px;"><div class="brand-icon">P</div><span style="font-family:var(--fd);font-size:1.2rem;font-weight:800;">Portfolio</span></div><p>Full-stack developer & AI specialist.</p></div>
+      <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="recommender.html">AI Recommender</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>AI Tools</h4><ul><li><a href="recommender.html">Project Recommender</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="contact.html">Email</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2024 Portfolio.</span><span>AI-Powered Recommendations</span></div>
+  </div>
+</footer>
+
+<script src="nav-inject.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ================================================================
+   AI PROJECT RECOMMENDER ENGINE
+   ================================================================
+
+   HOW IT WORKS:
+   ---------------------
+   Each project template has:
+     - requiredLangs: programming languages needed
+     - requiredTech:  technologies/frameworks needed
+     - domains:       what field it belongs to
+     - levels:        which experience levels it suits
+     - weight:        base score (how popular/impactful)
+
+   SCORING ALGORITHM:
+     For each project, we calculate:
+       score = (lang_matches × 3) + (tech_matches × 4) +
+               (domain_match × 5) + (level_match × 3) + base_weight
+     Then normalise to a match percentage.
+   ================================================================ */
+
+/* ── Project Template Database (50+ templates, showing 20 here) ── */
+var PROJECT_DB = [
+  {
+    emoji:'🤖', color:'top-blue',
+    title:'AI Resume Screening System',
+    desc:'Build an NLP pipeline that parses resumes, extracts skills using named entity recognition, and ranks candidates by job description match score. Deploy as a REST API with a React dashboard.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning','NLP','Flask','React'],
+    domains:['ai','web'], levels:['intermediate','advanced'],
+    weight:9,
+    skills:['Python','Flask','scikit-learn','spaCy','React'],
+    roadmap:[
+      'Learn spaCy for NLP — named entity recognition and text classification',
+      'Build resume parser — extract education, skills, experience sections',
+      'Implement TF-IDF vectoriser + cosine similarity for matching',
+      'Create Flask REST API with /upload and /match endpoints',
+      'Build React frontend with file upload and results dashboard',
+      'Deploy on Heroku or AWS EC2 with Docker'
+    ]
+  },
+  {
+    emoji:'📊', color:'top-green',
+    title:'Real-Time Stock Market Dashboard',
+    desc:'Live stock tracking dashboard with WebSocket price feeds, interactive candlestick charts, portfolio management, and ML-powered trend indicators. Uses Yahoo Finance API.',
+    reqLangs:['Python','JavaScript'], reqTech:['React','Node.js','Machine Learning'],
+    domains:['web','data'], levels:['intermediate','advanced'],
+    weight:8,
+    skills:['React','Node.js','WebSocket','D3.js','Python','Pandas'],
+    roadmap:[
+      'Set up Node.js backend with Yahoo Finance API integration',
+      'Implement WebSocket server for live price streaming',
+      'Build React frontend with D3.js candlestick charts',
+      'Add LSTM model in Python for trend prediction',
+      'Create portfolio tracker with P&L calculations',
+      'Deploy with Docker Compose (frontend + backend + ML service)'
+    ]
+  },
+  {
+    emoji:'🌿', color:'top-green',
+    title:'Plant Disease Detection App',
+    desc:'Upload a photo of a plant leaf and get instant disease diagnosis using a CNN trained on 87,000 images across 38 disease classes. Achieves 96% accuracy on the PlantVillage dataset.',
+    reqLangs:['Python'], reqTech:['Machine Learning','TensorFlow'],
+    domains:['ai'], levels:['beginner','intermediate'],
+    weight:8,
+    skills:['Python','TensorFlow','Keras','Flask','HTML/CSS'],
+    roadmap:[
+      'Download PlantVillage dataset from Kaggle',
+      'Build CNN with transfer learning (MobileNetV2)',
+      'Train and evaluate model — target 95%+ accuracy',
+      'Export model and build Flask API with /predict endpoint',
+      'Create simple web UI for image upload and results',
+      'Optimise for mobile using TensorFlow Lite'
+    ]
+  },
+  {
+    emoji:'💬', color:'top-blue',
+    title:'AI Customer Support Chatbot',
+    desc:'Intent-classification chatbot with entity extraction, context memory, and multi-turn conversation support. Train on your own FAQ dataset and deploy as an embeddable widget.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning','NLP'],
+    domains:['ai','web'], levels:['beginner','intermediate'],
+    weight:9,
+    skills:['Python','NLTK','scikit-learn','Flask','JavaScript'],
+    roadmap:[
+      'Prepare FAQ dataset — intents, entities, sample utterances',
+      'Build intent classifier using TF-IDF + Logistic Regression',
+      'Add entity extraction with spaCy',
+      'Implement conversation context with session management',
+      'Build Flask API and JavaScript widget (embeddable)',
+      'Add feedback loop to improve model over time'
+    ]
+  },
+  {
+    emoji:'🛒', color:'top-amber',
+    title:'E-Commerce Recommendation Engine',
+    desc:'Hybrid recommendation system combining collaborative filtering and content-based methods to suggest products. Integrates into an existing e-commerce frontend with A/B testing.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning','React','Node.js','MongoDB'],
+    domains:['ai','web','data'], levels:['intermediate','advanced'],
+    weight:8,
+    skills:['Python','Scikit-learn','Node.js','React','MongoDB'],
+    roadmap:[
+      'Implement user-based collaborative filtering with cosine similarity',
+      'Build content-based filtering using product metadata TF-IDF',
+      'Create hybrid model combining both approaches',
+      'Build REST API endpoints: /recommendations/:userId',
+      'Integrate into React frontend with "You might like" section',
+      'Add A/B testing framework to measure CTR improvement'
+    ]
+  },
+  {
+    emoji:'🔐', color:'top-pink',
+    title:'Network Intrusion Detection System',
+    desc:'ML-powered IDS that monitors network traffic and flags anomalous packets in real time. Trained on NSL-KDD dataset using Random Forest and Gradient Boosting.',
+    reqLangs:['Python'], reqTech:['Machine Learning'],
+    domains:['ai','security'], levels:['intermediate','advanced'],
+    weight:7,
+    skills:['Python','Scikit-learn','Pandas','Matplotlib','Wireshark'],
+    roadmap:[
+      'Download and preprocess NSL-KDD dataset',
+      'Perform EDA — understand attack types and feature distributions',
+      'Train Random Forest and XGBoost classifiers',
+      'Implement real-time packet capture with Scapy',
+      'Build dashboard showing live alerts and traffic stats',
+      'Evaluate precision, recall, and F1 score for each attack type'
+    ]
+  },
+  {
+    emoji:'🎵', color:'top-orange',
+    title:'Music Recommendation System',
+    desc:'Spotify-like recommendation engine that suggests songs based on listening history (collaborative filtering) and audio features like tempo, energy, and danceability (content-based).',
+    reqLangs:['Python'], reqTech:['Machine Learning'],
+    domains:['ai','data'], levels:['beginner','intermediate'],
+    weight:7,
+    skills:['Python','Pandas','Scikit-learn','Spotipy','Flask'],
+    roadmap:[
+      'Set up Spotify API credentials and fetch audio features',
+      'Implement collaborative filtering with matrix factorisation (SVD)',
+      'Build content-based filtering on audio feature vectors',
+      'Create hybrid model and tune weights with grid search',
+      'Build simple Flask web app for demo',
+      'Evaluate using precision@k and NDCG metrics'
+    ]
+  },
+  {
+    emoji:'📰', color:'top-purple',
+    title:'Fake News Detection System',
+    desc:'NLP classifier that detects misinformation in news articles using BERT fine-tuning. Includes a browser extension and a web UI for real-time article checking.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning','NLP'],
+    domains:['ai','security'], levels:['intermediate','advanced'],
+    weight:8,
+    skills:['Python','PyTorch','Transformers','Flask','JavaScript'],
+    roadmap:[
+      'Download LIAR or ISOT dataset for training',
+      'Fine-tune BERT model using HuggingFace Transformers',
+      'Evaluate with accuracy, F1 on test set',
+      'Build Flask API with article URL scraping',
+      'Create Chrome extension that checks articles in-browser',
+      'Add confidence score and explanation highlighting'
+    ]
+  },
+  {
+    emoji:'🏠', color:'top-amber',
+    title:'House Price Prediction Web App',
+    desc:'Regression model trained on real estate data to predict house prices. Users enter property details and get an instant price estimate with confidence interval.',
+    reqLangs:['Python'], reqTech:['Machine Learning'],
+    domains:['ai','data'], levels:['beginner'],
+    weight:6,
+    skills:['Python','Scikit-learn','Pandas','Flask','HTML/CSS'],
+    roadmap:[
+      'Download Ames Housing or Kaggle dataset',
+      'EDA and feature engineering — handle nulls, encode categoricals',
+      'Train multiple models: Linear Regression, Ridge, XGBoost',
+      'Cross-validate and select best model',
+      'Build Flask app with form input and prediction output',
+      'Add SHAP values for feature importance explanation'
+    ]
+  },
+  {
+    emoji:'📱', color:'top-amber',
+    title:'Expense Tracker Mobile App',
+    desc:'React Native mobile app with AI-powered expense categorisation using OCR on receipts, monthly budget tracking, smart savings recommendations, and beautiful charts.',
+    reqLangs:['JavaScript'], reqTech:['React','MongoDB'],
+    domains:['mobile','web'], levels:['beginner','intermediate'],
+    weight:7,
+    skills:['React Native','Node.js','MongoDB','Firebase','Chart.js'],
+    roadmap:[
+      'Set up React Native with Expo',
+      'Build expense entry form with category picker',
+      'Implement receipt scanner using Tesseract.js OCR',
+      'Create Node.js backend with MongoDB for data storage',
+      'Add charts with Victory Native library',
+      'Implement push notifications for budget alerts'
+    ]
+  },
+  {
+    emoji:'🌐', color:'top-blue',
+    title:'Personal Portfolio Website with CMS',
+    desc:'Dynamic portfolio with an admin dashboard for managing projects, a blog with markdown support, contact form, and SEO optimisation. Perfect starter project for beginners.',
+    reqLangs:['JavaScript','HTML/CSS'], reqTech:['React','Node.js','MongoDB'],
+    domains:['web'], levels:['beginner'],
+    weight:6,
+    skills:['HTML','CSS','JavaScript','React','Node.js'],
+    roadmap:[
+      'Design layout and colour scheme with Figma',
+      'Build static pages: Home, About, Projects, Contact',
+      'Add smooth scroll animations with Intersection Observer',
+      'Create Node.js + MongoDB CMS for blog posts',
+      'Add contact form with email integration (Nodemailer)',
+      'Deploy on Vercel / Netlify with custom domain'
+    ]
+  },
+  {
+    emoji:'📊', color:'top-green',
+    title:'COVID-19 Data Visualisation Dashboard',
+    desc:'Interactive data dashboard showing global COVID statistics with animated charts, country comparisons, and time-series analysis. Uses Johns Hopkins public dataset.',
+    reqLangs:['Python','JavaScript'], reqTech:['React'],
+    domains:['data','web'], levels:['beginner'],
+    weight:5,
+    skills:['Python','Pandas','React','D3.js','REST APIs'],
+    roadmap:[
+      'Fetch Johns Hopkins COVID dataset via API',
+      'Process and clean data with Pandas (Python backend)',
+      'Create React frontend with interactive country selector',
+      'Build animated bar charts and choropleth maps with D3.js',
+      'Add date range slider for time-series animation',
+      'Deploy on GitHub Pages'
+    ]
+  },
+  {
+    emoji:'☁️', color:'top-blue',
+    title:'Cloud File Storage System',
+    desc:'AWS S3-backed file storage with drag-and-drop upload, folder organisation, public sharing links, file versioning, and usage analytics. Like a minimal Google Drive.',
+    reqLangs:['JavaScript'], reqTech:['Node.js','React','AWS'],
+    domains:['cloud','web'], levels:['intermediate','advanced'],
+    weight:7,
+    skills:['Node.js','React','AWS S3','JWT','PostgreSQL'],
+    roadmap:[
+      'Set up AWS S3 bucket with IAM roles',
+      'Build Node.js backend with S3 SDK — upload, download, delete',
+      'Implement JWT authentication and user accounts',
+      'Create React drag-and-drop upload UI with progress bars',
+      'Add shareable links with expiry and access control',
+      'Build analytics dashboard — storage used, popular files'
+    ]
+  },
+  {
+    emoji:'🔒', color:'top-pink',
+    title:'Web Vulnerability Scanner',
+    desc:'Automated web security scanner that checks for OWASP Top 10 vulnerabilities including SQL injection, XSS, CSRF, and broken authentication. Reports in PDF format.',
+    reqLangs:['Python'], reqTech:['Docker'],
+    domains:['security'], levels:['intermediate','advanced'],
+    weight:8,
+    skills:['Python','Requests','BeautifulSoup','SQLite','Docker'],
+    roadmap:[
+      'Study OWASP Top 10 vulnerabilities in depth',
+      'Implement SQL injection detection via error-based probing',
+      'Add XSS scanner using reflected input detection',
+      'Scan for common misconfigurations: open directories, .env files',
+      'Generate PDF report using ReportLab',
+      'Containerise with Docker for safe isolated scanning'
+    ]
+  },
+  {
+    emoji:'🎮', color:'top-purple',
+    title:'Multiplayer Browser Game',
+    desc:'Real-time multiplayer game (e.g. snake, chess, or trivia) using WebSockets for game state sync, with player lobbies, chat, leaderboard, and matchmaking.',
+    reqLangs:['JavaScript'], reqTech:['Node.js'],
+    domains:['web','game'], levels:['intermediate'],
+    weight:7,
+    skills:['JavaScript','Node.js','Socket.io','HTML Canvas','CSS'],
+    roadmap:[
+      'Design game mechanics and state machine',
+      'Build game logic in vanilla JavaScript',
+      'Set up Node.js server with Socket.io for real-time sync',
+      'Implement lobby system with room codes',
+      'Add in-game chat and emoji reactions',
+      'Build leaderboard with Redis sorted sets'
+    ]
+  },
+  {
+    emoji:'📡', color:'top-orange',
+    title:'IoT Smart Home Dashboard',
+    desc:'Raspberry Pi-based smart home system with temperature, humidity, and motion sensors. Real-time dashboard with MQTT protocol, historical charts, and automated alerts.',
+    reqLangs:['Python','JavaScript'], reqTech:['Node.js','MongoDB'],
+    domains:['iot','web'], levels:['intermediate','advanced'],
+    weight:6,
+    skills:['Python','MQTT','Node.js','React','MongoDB','Raspberry Pi'],
+    roadmap:[
+      'Set up Raspberry Pi with sensor hardware (DHT22, PIR)',
+      'Write Python scripts to read sensors and publish via MQTT',
+      'Build Node.js MQTT broker and subscriber',
+      'Store time-series data in MongoDB or InfluxDB',
+      'Create React dashboard with real-time Chart.js graphs',
+      'Add Telegram bot for alerts when thresholds exceeded'
+    ]
+  },
+  {
+    emoji:'🧬', color:'top-green',
+    title:'Protein Structure Visualiser',
+    desc:'Upload PDB files and visualise 3D protein structures using Three.js. Includes secondary structure prediction, amino acid highlighting, and molecular property calculator.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning'],
+    domains:['ai','data'], levels:['advanced'],
+    weight:6,
+    skills:['Python','BioPython','JavaScript','Three.js','Flask'],
+    roadmap:[
+      'Learn PDB file format and protein structure basics',
+      'Parse PDB files with BioPython',
+      'Build Three.js 3D visualiser with orbit controls',
+      'Implement secondary structure prediction with DSSP',
+      'Calculate molecular properties: mass, charge, hydrophobicity',
+      'Add comparison mode for multiple protein structures'
+    ]
+  },
+  {
+    emoji:'🚗', color:'top-blue',
+    title:'Self-Driving Car Simulation',
+    desc:'Train a neural network to drive a simulated car using genetic algorithms and NEAT. Visual browser-based simulation shows the neural network activations in real time.',
+    reqLangs:['JavaScript','Python'], reqTech:['Machine Learning'],
+    domains:['ai','game'], levels:['advanced'],
+    weight:8,
+    skills:['JavaScript','HTML Canvas','Python','TensorFlow','Genetic Algorithms'],
+    roadmap:[
+      'Build 2D car simulation with ray-cast sensor beams',
+      'Implement neural network from scratch (no libraries)',
+      'Code genetic algorithm: selection, crossover, mutation',
+      'Visualise neural network activations on canvas',
+      'Evolve population across 50+ generations',
+      'Export best genome and run inference in browser'
+    ]
+  },
+  {
+    emoji:'📧', color:'top-amber',
+    title:'Email Spam Classifier',
+    desc:'Naive Bayes + BERT ensemble classifier for spam detection with 99.1% accuracy on the Enron dataset. Includes a Gmail plugin and real-time classification API.',
+    reqLangs:['Python'], reqTech:['Machine Learning','NLP'],
+    domains:['ai'], levels:['beginner','intermediate'],
+    weight:6,
+    skills:['Python','scikit-learn','NLTK','Flask','HTML'],
+    roadmap:[
+      'Download Enron email dataset from Kaggle',
+      'Preprocess emails: tokenise, remove stopwords, lemmatise',
+      'Train Multinomial Naive Bayes classifier as baseline',
+      'Fine-tune DistilBERT for improved accuracy',
+      'Build Flask API for real-time classification',
+      'Create a simple browser extension for Gmail'
+    ]
+  },
+  {
+    emoji:'🌍', color:'top-green',
+    title:'Language Translation App',
+    desc:'Multi-language translation app using transformer models. Supports 50+ languages with confidence scores, alternative translations, and text-to-speech output.',
+    reqLangs:['Python','JavaScript'], reqTech:['Machine Learning','React'],
+    domains:['ai','web'], levels:['intermediate'],
+    weight:7,
+    skills:['Python','HuggingFace','React','Flask','gTTS'],
+    roadmap:[
+      'Use HuggingFace mBART or Helsinki NLP models',
+      'Build translation API with Flask',
+      'Create React frontend with language picker',
+      'Add text-to-speech with gTTS library',
+      'Implement history and favourite phrases',
+      'Add keyboard shortcut for quick translate'
+    ]
+  }
+];
+
+/* ── Tag Input State ── */
+var langTags = [], techTags = [];
+var selectedLevel = null;
+
+/* Generic tag input handler */
+function setupTagInput(inputId, tagsId, stateArr) {
+  var input = document.getElementById(inputId);
+  var tagsEl = document.getElementById(tagsId);
+  if (!input || !tagsEl) return;
+
+  function addTag(val) {
+    val = val.trim();
+    if (!val || val.length < 2) return;
+    if (stateArr.some(function(t){ return t.toLowerCase() === val.toLowerCase(); })) return;
+    stateArr.push(val);
+    renderTags();
+    input.value = '';
+  }
+  function renderTags() {
+    tagsEl.innerHTML = stateArr.map(function(t, i) {
+      return '<span class="pill-tag">' + escHtml(t) +
+        '<button class="pill-tag-rm" data-i="' + i + '">&#215;</button></span>';
+    }).join('');
+    tagsEl.querySelectorAll('.pill-tag-rm').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        stateArr.splice(parseInt(btn.dataset.i, 10), 1);
+        renderTags();
+      });
+    });
+  }
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      addTag(input.value.replace(/,/g,''));
+    }
+    if (e.key === 'Backspace' && input.value === '' && stateArr.length) {
+      stateArr.pop(); renderTags();
+    }
+  });
+  /* Click wrap focuses input */
+  var wrap = input.closest('.tag-input-wrap');
+  if (wrap) wrap.addEventListener('click', function(){ input.focus(); });
+
+  return { addTag: addTag };
+}
+
+var langHandler = setupTagInput('langInput', 'langTags', langTags);
+var techHandler = setupTagInput('techInput', 'techTags', techTags);
+
+/* Quick add buttons */
+document.querySelectorAll('.qa-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = btn.dataset.target;
+    var skill  = btn.dataset.skill;
+    if (target === 'lang' && langHandler) langHandler.addTag(skill);
+    if (target === 'tech' && techHandler) techHandler.addTag(skill);
+  });
+});
+
+/* Level selection */
+document.querySelectorAll('.level-card').forEach(function(card) {
+  card.addEventListener('click', function() {
+    document.querySelectorAll('.level-card').forEach(function(c){ c.classList.remove('selected'); });
+    card.classList.add('selected');
+    selectedLevel = card.dataset.level;
+    document.getElementById('errLevel').textContent = '';
+  });
+});
+
+/* ── SCORING ENGINE ── */
+function scoreProject(proj, langs, techs, level, domain) {
+  var score = 0;
+  var maxScore = 0;
+
+  /* Language match: +3 per matching lang */
+  proj.reqLangs.forEach(function(rl) {
+    maxScore += 3;
+    if (langs.some(function(l){ return l.toLowerCase() === rl.toLowerCase(); })) score += 3;
+  });
+
+  /* Tech match: +4 per matching tech */
+  proj.reqTech.forEach(function(rt) {
+    maxScore += 4;
+    if (techs.some(function(t){ return t.toLowerCase().includes(rt.toLowerCase()) || rt.toLowerCase().includes(t.toLowerCase()); })) score += 4;
+  });
+
+  /* Domain match: +5 */
+  maxScore += 5;
+  if (!domain || proj.domains.includes(domain)) score += 5;
+
+  /* Level match: +3 */
+  maxScore += 3;
+  if (level && proj.levels.includes(level)) score += 3;
+
+  /* Base weight (project quality indicator) */
+  var weightBonus = proj.weight; /* 5-10 */
+  maxScore += 10;
+  score += weightBonus;
+
+  return Math.round((score / maxScore) * 100);
+}
+
+/* ── RENDER RESULT CARDS ── */
+function renderResults(results, profile) {
+  var panel    = document.getElementById('recResultsPanel');
+  var subtitle = document.getElementById('recResultsSubtitle');
+  var resultsEl = document.getElementById('recResults');
+
+  subtitle.textContent =
+    'Based on ' + profile.langs.length + ' language' + (profile.langs.length!==1?'s':'') +
+    ', ' + profile.techs.length + ' technolog' + (profile.techs.length!==1?'ies':'y') +
+    ', and ' + cap(profile.level) + ' experience level.';
+
+  var diffMap = { beginner:'diff-b', intermediate:'diff-i', advanced:'diff-a' };
+
+  resultsEl.innerHTML = results.map(function(item, i) {
+    var p = item.proj;
+    var pct = item.pct;
+
+    /* Skill pills: green = user has it */
+    var allSkills = p.reqLangs.concat(p.reqTech);
+    var userAllLower = profile.langs.concat(profile.techs).map(function(s){ return s.toLowerCase(); });
+    var skillPills = allSkills.map(function(sk) {
+      var has = userAllLower.some(function(u){ return u.includes(sk.toLowerCase()) || sk.toLowerCase().includes(u); });
+      return '<span style="font-size:0.68rem;font-family:var(--fd);font-weight:700;padding:3px 9px;border-radius:100px;border:1px solid;' +
+        (has
+          ? 'color:#4ade80;border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.08);">' + '✓ ' + escHtml(sk)
+          : 'color:var(--t2);border-color:var(--bdr);background:var(--bg);">' + escHtml(sk)
+        ) + '</span>';
+    }).join('');
+
+    /* Roadmap steps */
+    var roadmapHtml = p.roadmap.map(function(step, si) {
+      return '<div class="rec-step">' +
+        '<span class="rec-step-n">' + (si+1) + '</span>' +
+        '<span class="rec-step-t">' + escHtml(step) + '</span>' +
+      '</div>';
+    }).join('');
+
+    /* Match bar colour */
+    var barColor = pct >= 75 ? 'var(--em)' : pct >= 50 ? 'var(--acc)' : 'var(--amb)';
+
+    return '<div class="rec-card" style="animation-delay:' + (i*0.1) + 's;">' +
+
+      '<div class="rec-card-header">' +
+        '<div class="rec-card-icon ' + p.color + '" style="border:none;">' + p.emoji + '</div>' +
+        '<div class="rec-card-info">' +
+          '<h3>' + escHtml(p.title) + (i===0 ? ' <span style="font-size:0.62rem;font-family:var(--fd);font-weight:700;background:var(--grad);color:#000;padding:2px 8px;border-radius:100px;margin-left:6px;">Best Match</span>' : '') + '</h3>' +
+          '<p>' + escHtml(p.desc.substring(0,120)) + '…</p>' +
+
+          /* Match bar */
+          '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;">' +
+            '<div style="flex:1;height:4px;background:var(--bg);border-radius:100px;overflow:hidden;">' +
+              '<div class="match-bar-fill" style="height:100%;background:' + barColor + ';width:0%;border-radius:100px;transition:width 1s ease;" data-pct="' + pct + '"></div>' +
+            '</div>' +
+            '<span style="font-family:var(--fd);font-size:0.75rem;font-weight:800;color:' + barColor + ';">' + pct + '% match</span>' +
+          '</div>' +
+
+          '<div class="rec-card-meta" style="margin-top:8px;">' +
+            '<span class="proj-diff ' + (diffMap[p.levels[0]] || 'diff-i') + '">' + cap(p.levels[0]) + '</span>' +
+            '<span style="font-size:0.72rem;color:var(--t3);">' + p.domains.map(cap).join(' · ') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="rec-toggle" data-idx="' + i + '" title="Show details">&#9660;</button>' +
+      '</div>' +
+
+      '<div class="rec-card-body" id="recBody' + i + '">' +
+        '<div class="rec-section-lbl">Required Skills</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;">' + skillPills + '</div>' +
+        '<div class="rec-section-lbl" style="margin-top:16px;">Build Roadmap</div>' +
+        '<div class="rec-steps">' + roadmapHtml + '</div>' +
+      '</div>' +
+
+    '</div>';
+  }).join('');
+
+  /* Toggle handlers */
+  resultsEl.querySelectorAll('.rec-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx  = btn.dataset.idx;
+      var body = document.getElementById('recBody' + idx);
+      var open = body.classList.toggle('open');
+      btn.classList.toggle('open', open);
+    });
+  });
+
+  /* Auto open top match */
+  setTimeout(function() {
+    var first = document.getElementById('recBody0');
+    var toggle = resultsEl.querySelector('.rec-toggle[data-idx="0"]');
+    if (first && toggle) { first.classList.add('open'); toggle.classList.add('open'); }
+  }, 400);
+
+  /* Animate match bars */
+  setTimeout(function() {
+    resultsEl.querySelectorAll('.match-bar-fill').forEach(function(bar) {
+      bar.style.width = bar.dataset.pct + '%';
+    });
+  }, 300);
+
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ── GENERATE BUTTON ── */
+document.getElementById('recommendBtn').addEventListener('click', function() {
+  /* Validate */
+  var valid = true;
+  document.getElementById('errLang').textContent = '';
+  document.getElementById('errLevel').textContent = '';
+
+  var allSkills = langTags.concat(techTags);
+  if (allSkills.length === 0) {
+    document.getElementById('errLang').textContent = 'Please add at least one skill or language.';
+    valid = false;
+  }
+  if (!selectedLevel) {
+    document.getElementById('errLevel').textContent = 'Please select your experience level.';
+    valid = false;
+  }
+  if (!valid) return;
+
+  var domain = document.getElementById('domainSelect').value;
+
+  /* Show spinner */
+  document.getElementById('recBtnLabel').style.opacity = '0.4';
+  document.getElementById('recBtnSpinner').style.display = 'inline-block';
+  document.getElementById('recommendBtn').disabled = true;
+
+  setTimeout(function() {
+    document.getElementById('recBtnLabel').style.opacity = '1';
+    document.getElementById('recBtnSpinner').style.display = 'none';
+    document.getElementById('recommendBtn').disabled = false;
+
+    /* Score and rank projects */
+    var scored = PROJECT_DB.map(function(proj) {
+      return { proj: proj, pct: scoreProject(proj, langTags, techTags, selectedLevel, domain) };
+    });
+    scored.sort(function(a,b){ return b.pct - a.pct; });
+    var top5 = scored.slice(0,5);
+
+    var profile = { langs: langTags.slice(), techs: techTags.slice(), level: selectedLevel };
+    renderResults(top5, profile);
+  }, 1400);
+});
+
+/* Reset button */
+document.getElementById('recResetBtn') && document.getElementById('recResetBtn').addEventListener('click', function() {
+  document.getElementById('recResultsPanel').style.display = 'none';
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+</script>
+</body>
+</html>

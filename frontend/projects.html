@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========================================================
+     PAGE HERO
+======================================================== -->
+<section class="page-hero">
+  <div class="orb orb-1" style="opacity:0.5;"></div>
+  <div class="orb orb-2" style="opacity:0.4;"></div>
+  <div class="container">
+    <div class="page-breadcrumb page-load">Home <span>/</span> Projects</div>
+    <div class="pill page-load page-load-d1"><span class="pill-dot"></span>Portfolio</div>
+    <h1 class="page-load page-load-d2">All <span class="grad-text">Projects</span></h1>
+    <p class="page-load page-load-d3">25+ projects across AI, web development, data science, and cybersecurity. Filter by category to find what interests you.</p>
+  </div>
+</section>
+
+<!-- ========================================================
+     FILTER BAR
+======================================================== -->
+<section class="section-sm bg-alt" style="padding:40px 0;">
+  <div class="container">
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-group">
+        <span class="filter-lbl">Category:</span>
+        <button class="fbtn active" data-cat="all">All (12)</button>
+        <button class="fbtn" data-cat="ai">AI / ML</button>
+        <button class="fbtn" data-cat="web">Web Dev</button>
+        <button class="fbtn" data-cat="data">Data Science</button>
+        <button class="fbtn" data-cat="security">Security</button>
+        <button class="fbtn" data-cat="mobile">Mobile</button>
+      </div>
+      <input type="text" id="projectSearch" placeholder="🔍  Search projects…" class="proj-search" />
+    </div>
+  </div>
+</section>
+
+<style>
+.filter-bar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.filter-group { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.filter-lbl { font-family:var(--fd); font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--t3); }
+.fbtn { font-family:var(--fd); font-size:0.75rem; font-weight:700; padding:7px 15px; border-radius:50px; border:1px solid var(--bdr); background:transparent; color:var(--t2); cursor:pointer; transition:all 0.2s; }
+.fbtn.active, .fbtn:hover { background:var(--accg); border-color:var(--bdracc); color:var(--acc); }
+.proj-search { background:var(--bg); border:1px solid var(--bdr); border-radius:50px; padding:8px 18px; color:var(--t1); font-family:var(--fb); font-size:0.85rem; outline:none; width:220px; margin-left:auto; transition:border-color 0.2s; }
+.proj-search:focus { border-color:var(--acc); }
+.proj-count { font-family:var(--fd); font-size:0.78rem; color:var(--t2); margin-bottom:24px; }
+.no-results { text-align:center; padding:60px; color:var(--t3); font-size:0.95rem; display:none; }
+</style>
+
+<!-- ========================================================
+     PROJECTS GRID
+======================================================== -->
+<section class="section">
+  <div class="container">
+    <p class="proj-count" id="projCount">Showing 12 projects</p>
+    <div class="grid-auto" id="projectsGrid"></div>
+    <p class="no-results" id="noResults">No projects match your filter. Try a different category.</p>
+  </div>
+</section>
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="display:flex;align-items:center;gap:8px;">
+          <div class="brand-icon">P</div>
+          <span style="font-family:var(--fd);font-size:1.2rem;font-weight:800;">Portfolio</span>
+        </div>
+        <p>Full-stack developer & AI specialist.</p>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="recommender.html">AI Recommender</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Tech</h4><ul><li><a href="#">Python</a></li><li><a href="#">React</a></li><li><a href="#">TensorFlow</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li><li><a href="contact.html">Email</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2024 Portfolio.</span><span>All projects built from scratch.</span></div>
+  </div>
+</footer>
+
+<script src="nav-inject.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ================================================================
+   PROJECTS DATA + FILTER ENGINE
+   ================================================================ */
+var PROJECTS = [
+  {
+    emoji:'🤖', topClass:'top-blue',
+    title:'AI Resume Screener',
+    desc:'NLP-powered system that scores resumes against job descriptions using TF-IDF and BERT embeddings. Achieves 92% accuracy in candidate ranking for HR teams.',
+    tags:['Python','NLP','Flask','React','BERT'],
+    cat:'ai', diff:'advanced',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'📊', topClass:'top-green',
+    title:'Real-Time Analytics Dashboard',
+    desc:'Live business intelligence dashboard with WebSocket updates, D3.js visualisations, and Redis caching. Handles 10K+ concurrent users with sub-100ms latency.',
+    tags:['React','Node.js','D3.js','Redis','WebSocket'],
+    cat:'web', diff:'advanced',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🛒', topClass:'top-amber',
+    title:'Full-Stack E-Commerce Platform',
+    desc:'Complete marketplace with Stripe payment integration, inventory management, AI product recommendations, and a seller dashboard. 5K+ active users.',
+    tags:['React','Node.js','Stripe','MongoDB','Redis'],
+    cat:'web', diff:'intermediate',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🧠', topClass:'top-purple',
+    title:'Image Sentiment Analyser',
+    desc:'CNN model that classifies emotions in facial images with 89% accuracy. Built with PyTorch, deployed as a Flask API, and wrapped in a React frontend.',
+    tags:['PyTorch','CNN','Flask','React','OpenCV'],
+    cat:'ai', diff:'advanced',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'📈', topClass:'top-green',
+    title:'Stock Price Predictor',
+    desc:'LSTM neural network trained on 10 years of historical data to forecast stock prices. Integrates live market data via Yahoo Finance API.',
+    tags:['Python','LSTM','TensorFlow','Pandas','Matplotlib'],
+    cat:'data', diff:'advanced',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🔐', topClass:'top-pink',
+    title:'Network Intrusion Detection System',
+    desc:'ML-powered IDS that detects anomalous network traffic using Random Forest and XGBoost. Trained on the NSL-KDD dataset with 96% detection rate.',
+    tags:['Python','Scikit-learn','XGBoost','Networking','Pandas'],
+    cat:'security', diff:'advanced',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'💬', topClass:'top-blue',
+    title:'Multilingual Chatbot',
+    desc:'AI chatbot with intent recognition, entity extraction, and multi-language support (English, Hindi, Spanish). Deployed on cloud with 99.9% uptime.',
+    tags:['Python','NLP','spaCy','Flask','React'],
+    cat:'ai', diff:'intermediate',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🌿', topClass:'top-green',
+    title:'Plant Disease Detection App',
+    desc:'Mobile-first web app that identifies crop diseases from leaf photos using a fine-tuned ResNet model. Used by 200+ farmers in pilot program.',
+    tags:['TensorFlow','ResNet','Flask','JavaScript','CSS'],
+    cat:'ai', diff:'intermediate',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'📰', topClass:'top-purple',
+    title:'News Aggregator & Summariser',
+    desc:'Aggregates news from 50+ RSS feeds, uses extractive NLP to generate 3-sentence summaries, and clusters articles by topic using k-means.',
+    tags:['Python','NLP','BeautifulSoup','PostgreSQL','React'],
+    cat:'data', diff:'intermediate',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'📱', topClass:'top-amber',
+    title:'Expense Tracker Mobile App',
+    desc:'Cross-platform mobile app built with React Native. Features budget planning, receipt scanning (OCR), and AI-powered spending insights.',
+    tags:['React Native','Firebase','Node.js','OCR','Charts'],
+    cat:'mobile', diff:'beginner',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🔒', topClass:'top-pink',
+    title:'Password Strength Analyser',
+    desc:'Tool that analyses password strength using entropy calculation, pattern detection, and dictionary attacks. Browser extension + web version.',
+    tags:['JavaScript','Python','Cryptography','Chrome API'],
+    cat:'security', diff:'beginner',
+    github:'#', demo:'#'
+  },
+  {
+    emoji:'🎵', topClass:'top-orange',
+    title:'Music Recommendation System',
+    desc:'Collaborative filtering + content-based hybrid recommender. Analyses listening history and audio features to suggest new artists. Built on Spotify API.',
+    tags:['Python','Scikit-learn','Spotify API','Flask','React'],
+    cat:'data', diff:'intermediate',
+    github:'#', demo:'#'
+  }
+];
+
+var currentCat    = 'all';
+var currentSearch = '';
+var diffLabel = { beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced' };
+var diffClass = { beginner:'diff-b', intermediate:'diff-i', advanced:'diff-a' };
+
+function renderProjects() {
+  var grid = document.getElementById('projectsGrid');
+  var noRes = document.getElementById('noResults');
+  var count = document.getElementById('projCount');
+
+  var filtered = PROJECTS.filter(function(p) {
+    var catOk    = currentCat === 'all' || p.cat === currentCat;
+    var searchOk = !currentSearch ||
+      p.title.toLowerCase().includes(currentSearch) ||
+      p.desc.toLowerCase().includes(currentSearch)  ||
+      p.tags.some(function(t){ return t.toLowerCase().includes(currentSearch); });
+    return catOk && searchOk;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '';
+    noRes.style.display = 'block';
+    count.textContent = '0 projects found';
+    return;
+  }
+  noRes.style.display = 'none';
+  count.textContent = 'Showing ' + filtered.length + ' project' + (filtered.length !== 1 ? 's' : '');
+
+  grid.innerHTML = filtered.map(function(p, i) {
+    var tagHtml = p.tags.map(function(t){ return '<span class="proj-tag">' + escHtml(t) + '</span>'; }).join('');
+    return '<div class="proj-card reveal" style="animation-delay:' + (i*0.06) + 's">' +
+      '<div class="proj-card-top ' + p.topClass + '">' +
+        '<div class="proj-card-top-bg"></div>' +
+        p.emoji +
+      '</div>' +
+      '<div class="proj-card-body">' +
+        '<h3>' + escHtml(p.title) + '</h3>' +
+        '<p>' + escHtml(p.desc) + '</p>' +
+        '<div class="proj-card-tags">' + tagHtml + '</div>' +
+      '</div>' +
+      '<div class="proj-card-footer">' +
+        '<span class="proj-diff ' + diffClass[p.diff] + '">' + diffLabel[p.diff] + '</span>' +
+        '<div style="display:flex;gap:7px;">' +
+          '<a href="' + p.github + '" class="btn btn-ghost btn-xs">GitHub</a>' +
+          '<a href="' + p.demo   + '" class="btn btn-ghost btn-xs">Demo &#8594;</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  /* Re-trigger reveal animations */
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold:0.1 });
+  grid.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+}
+
+/* Filter buttons */
+document.querySelectorAll('.fbtn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentCat = btn.getAttribute('data-cat');
+    renderProjects();
+  });
+});
+
+/* Search */
+document.getElementById('projectSearch').addEventListener('input', function(e) {
+  currentSearch = e.target.value.toLowerCase().trim();
+  renderProjects();
+});
+
+renderProjects();
+</script>
+</body>
+</html>

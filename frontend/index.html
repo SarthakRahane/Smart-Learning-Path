@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Full-Stack Developer &amp; AI Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <!-- ✅ FIX 1: style.css is at root level -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Nav + Chatbot injected by nav-inject.js below -->
+
+<!-- ========================================================
+     HERO SECTION
+======================================================== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container" style="position:relative;z-index:2;width:100%;">
+    <div class="hero-content page-load">
+      <div class="pill page-load page-load-d1">
+        <span class="pill-dot"></span> Available for Projects &amp; Collaborations
+      </div>
+
+      <h1 class="page-load page-load-d2">
+        Building the Future<br>with <span class="grad-text">Code &amp; AI</span>
+      </h1>
+
+      <p class="hero-lead page-load page-load-d3" style="max-width:520px;font-size:1.08rem;margin:20px 0 32px;">
+        Full-stack developer and AI enthusiast crafting intelligent, scalable web applications.
+        From pixel-perfect UIs to production ML pipelines — I build things that matter.
+      </p>
+
+      <div class="hero-cta page-load page-load-d4" style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="projects.html"    class="btn btn-primary">View My Projects &#8594;</a>
+        <a href="recommender.html" class="btn btn-outline">&#129302; AI Project Recommender</a>
+      </div>
+
+      <div class="tech-row page-load page-load-d4" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:44px;">
+        <span class="skill-chip active">Python</span>
+        <span class="skill-chip active">JavaScript</span>
+        <span class="skill-chip active">React</span>
+        <span class="skill-chip active">Node.js</span>
+        <span class="skill-chip active">TensorFlow</span>
+        <span class="skill-chip active">PostgreSQL</span>
+        <span class="skill-chip active">Docker</span>
+        <span class="skill-chip active">AWS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stat-card" style="position:absolute;right:10%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:14px;">
+    <div class="stat-mini reveal">
+      <div style="font-family:var(--fd);font-size:1.8rem;font-weight:800;color:var(--acc);">25+</div>
+      <div style="font-size:0.75rem;color:var(--t2);font-family:var(--fd);">Projects Built</div>
+    </div>
+    <div class="stat-mini reveal" style="animation-delay:0.15s;">
+      <div style="font-family:var(--fd);font-size:1.8rem;font-weight:800;color:var(--amb);">3+</div>
+      <div style="font-size:0.75rem;color:var(--t2);font-family:var(--fd);">Years Exp.</div>
+    </div>
+    <div class="stat-mini reveal" style="animation-delay:0.3s;">
+      <div style="font-family:var(--fd);font-size:1.8rem;font-weight:800;color:var(--em);">AI</div>
+      <div style="font-size:0.75rem;color:var(--t2);font-family:var(--fd);">Focused</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.stat-mini {
+  background:var(--bgc);border:1px solid var(--bdr);border-radius:14px;
+  padding:18px 22px;text-align:center;min-width:110px;
+  backdrop-filter:blur(8px);transition:all 0.3s;
+}
+.stat-mini:hover{border-color:var(--bdracc);transform:scale(1.05);}
+@media(max-width:1024px){.hero-stat-card{display:none!important;}}
+</style>
+
+<!-- ========================================================
+     CAPABILITIES
+======================================================== -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag"><span class="tag-dot"></span>What I Do</div>
+      <h2>Capabilities &amp; <span class="grad-text">Expertise</span></h2>
+      <p>From front-end interfaces to AI-powered backends — a full-spectrum developer who ships complete products.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div style="font-size:2.2rem;margin-bottom:16px;">&#9889;</div>
+        <h3>Full-Stack Development</h3>
+        <p style="margin-top:10px;">End-to-end web applications with React/Vue frontends, Node.js/Python backends, and cloud-native deployment on AWS and GCP.</p>
+        <div class="skill-tags" style="margin-top:16px;">
+          <span class="skill-chip">React</span><span class="skill-chip">Node.js</span>
+          <span class="skill-chip">PostgreSQL</span><span class="skill-chip">REST APIs</span>
+        </div>
+      </div>
+      <div class="card reveal" style="animation-delay:0.1s;">
+        <div style="font-size:2.2rem;margin-bottom:16px;">&#129504;</div>
+        <h3>AI &amp; Machine Learning</h3>
+        <p style="margin-top:10px;">Building and deploying ML models — from classification and regression to deep learning and LLM integrations.</p>
+        <div class="skill-tags" style="margin-top:16px;">
+          <span class="skill-chip">TensorFlow</span><span class="skill-chip">PyTorch</span>
+          <span class="skill-chip">Scikit-learn</span><span class="skill-chip">NLP</span>
+        </div>
+      </div>
+      <div class="card reveal" style="animation-delay:0.2s;">
+        <div style="font-size:2.2rem;margin-bottom:16px;">&#128202;</div>
+        <h3>Data Engineering</h3>
+        <p style="margin-top:10px;">Designing data pipelines, ETL processes, and dashboards that turn raw data into actionable business intelligence.</p>
+        <div class="skill-tags" style="margin-top:16px;">
+          <span class="skill-chip">Pandas</span><span class="skill-chip">Spark</span>
+          <span class="skill-chip">Tableau</span><span class="skill-chip">SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     FEATURED PROJECTS
+======================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag"><span class="tag-dot"></span>Portfolio</div>
+      <h2>Featured <span class="grad-text">Projects</span></h2>
+      <p>A selection of recent work spanning AI systems, web platforms, and data products.</p>
+    </div>
+    <div class="grid-3">
+      <div class="proj-card reveal">
+        <div class="proj-card-top top-blue"><div class="proj-card-top-bg"></div>&#129302;</div>
+        <div class="proj-card-body">
+          <h3>AI Resume Screener</h3>
+          <p>NLP-powered system that scores resumes against job descriptions using TF-IDF and BERT embeddings. 92% accuracy in candidate shortlisting.</p>
+          <div class="proj-card-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">NLP</span>
+            <span class="proj-tag">Flask</span><span class="proj-tag">React</span>
+          </div>
+        </div>
+        <div class="proj-card-footer">
+          <span class="proj-diff diff-a">Advanced</span>
+          <a href="projects.html" class="btn btn-ghost btn-xs">View &#8594;</a>
+        </div>
+      </div>
+      <div class="proj-card reveal" style="animation-delay:0.12s;">
+        <div class="proj-card-top top-green"><div class="proj-card-top-bg"></div>&#128202;</div>
+        <div class="proj-card-body">
+          <h3>Real-Time Analytics Dashboard</h3>
+          <p>Live sales and traffic dashboard with WebSocket updates, D3.js visualisations, and Redis caching serving 10K+ concurrent users.</p>
+          <div class="proj-card-tags">
+            <span class="proj-tag">React</span><span class="proj-tag">Node.js</span>
+            <span class="proj-tag">D3.js</span><span class="proj-tag">Redis</span>
+          </div>
+        </div>
+        <div class="proj-card-footer">
+          <span class="proj-diff diff-a">Advanced</span>
+          <a href="projects.html" class="btn btn-ghost btn-xs">View &#8594;</a>
+        </div>
+      </div>
+      <div class="proj-card reveal" style="animation-delay:0.24s;">
+        <div class="proj-card-top top-amber"><div class="proj-card-top-bg"></div>&#127760;</div>
+        <div class="proj-card-body">
+          <h3>E-Commerce Platform</h3>
+          <p>Full-stack marketplace with payment integration, inventory management, AI recommendations, and a seller dashboard. 5K+ active users.</p>
+          <div class="proj-card-tags">
+            <span class="proj-tag">React</span><span class="proj-tag">Node.js</span>
+            <span class="proj-tag">Stripe</span><span class="proj-tag">MongoDB</span>
+          </div>
+        </div>
+        <div class="proj-card-footer">
+          <span class="proj-diff diff-i">Intermediate</span>
+          <a href="projects.html" class="btn btn-ghost btn-xs">View &#8594;</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px;">
+      <a href="projects.html" class="btn btn-outline">View All Projects &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     AI FEATURES CTA
+======================================================== -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:48px;">
+      <div class="reveal">
+        <div class="tag"><span class="tag-dot"></span>AI-Powered Tools</div>
+        <h2 style="margin:16px 0;">Two Intelligent<br><span class="grad-text">Features Built In</span></h2>
+        <p>This portfolio isn't just a showcase — it's interactive. Two AI tools are built directly into this site.</p>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:28px;">
+          <a href="recommender.html" class="btn btn-primary" style="width:fit-content;">&#129302; AI Project Recommender</a>
+          <a href="chatbot.html"     class="btn btn-outline" style="width:fit-content;">&#128172; Full AI Chatbot</a>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;gap:16px;animation-delay:0.15s;">
+        <div class="card" style="border-color:var(--bdracc);background:var(--bghl);">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="font-size:1.8rem;">&#129302;</div>
+            <div>
+              <h3 style="margin-bottom:6px;">AI Project Recommender</h3>
+              <p style="font-size:0.88rem;">Enter your skills and experience level. A weighted matching engine scores 20+ project templates and suggests your top 5 with a step-by-step roadmap.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(255,179,71,0.3);background:var(--bghl);">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="font-size:1.8rem;">&#128172;</div>
+            <div>
+              <h3 style="margin-bottom:6px;">PathBot — Claude AI Chatbot</h3>
+              <p style="font-size:0.88rem;">Powered by Claude AI (Anthropic). Enter your API key in the chat settings to unlock full conversational AI. Falls back to smart local responses without a key.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="display:flex;align-items:center;gap:8px;">
+          <div class="brand-icon">P</div>
+          <span style="font-family:var(--fd);font-size:1.2rem;font-weight:800;">Portfolio</span>
+        </div>
+        <p>Full-stack developer &amp; AI specialist. Building intelligent, scalable products.</p>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="recommender.html">AI Recommender</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Tech Stack</h4><ul>
+        <li><a href="#">Python &amp; Flask</a></li><li><a href="#">React &amp; Node.js</a></li>
+        <li><a href="#">TensorFlow &amp; PyTorch</a></li><li><a href="#">PostgreSQL &amp; MongoDB</a></li>
+        <li><a href="#">Docker &amp; AWS</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Twitter / X</a></li><li><a href="contact.html">Email Me</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Portfolio. Built with &#10084;&#65039; and lots of coffee.</span>
+      <span>HTML &middot; CSS &middot; Vanilla JS &middot; Claude AI</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ FIX 2: Single nav-inject.js + shared.js, correct paths -->
+<script src="nav-inject.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

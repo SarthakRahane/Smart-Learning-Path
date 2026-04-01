@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <!-- ✅ FIX 1: style.css at root -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ── Full-page chatbot layout ─────────────────────────────── */
+    .chatbot-page {
+      min-height: 100vh;
+      padding-top: 80px;
+      display: flex;
+      flex-direction: column;
+      background: var(--grad-bg);
+    }
+    .chatbot-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 22px;
+      flex: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 32px 28px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .chat-sidebar {
+      background: var(--bgc);
+      border: 1px solid var(--bdr);
+      border-radius: var(--r);
+      padding: 22px;
+      position: sticky;
+      top: 96px;
+    }
+    .sidebar-section { margin-bottom: 20px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    .sidebar-section h4 {
+      font-family: var(--fd); font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--t3); margin-bottom: 9px;
+    }
+    .topic-btn {
+      display: block; width: 100%; text-align: left;
+      background: var(--bg); border: 1px solid var(--bdr);
+      border-radius: 9px; padding: 9px 12px;
+      color: var(--t2); font-family: var(--fb); font-size: 0.8rem;
+      cursor: pointer; margin-bottom: 5px; transition: all 0.2s;
+    }
+    .topic-btn:hover { border-color: var(--bdracc); color: var(--acc); background: var(--accg2); }
+
+    /* Session stats */
+    .chat-stat { display: flex; justify-content: space-between; font-size: 0.76rem; padding: 7px 0; border-bottom: 1px solid var(--bdr); }
+    .chat-stat:last-child { border-bottom: none; }
+    .cs-lbl { color: var(--t3); }
+    .cs-val { color: var(--t1); font-weight: 600; font-family: var(--fd); }
+
+    /* API status indicator */
+    .api-status-card {
+      background: var(--bg); border: 1px solid var(--bdr);
+      border-radius: var(--ri); padding: 12px 14px;
+      font-size: 0.76rem;
+    }
+    .api-status-card.active { border-color: rgba(52,211,153,0.35); background: var(--emg); }
+    .api-status-title { font-family: var(--fd); font-weight: 700; margin-bottom: 4px; color: var(--t1); }
+    .api-status-desc  { color: var(--t2); line-height: 1.5; }
+
+    /* Main area */
+    .chat-main { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Header card */
+    .chat-main-header {
+      background: var(--bgc); border: 1px solid var(--bdr);
+      border-radius: var(--r); padding: 18px 22px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cbot-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--grad);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 0 20px rgba(0,212,255,0.4);
+    }
+    .cbot-status { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--em); }
+
+    /* Full chat container */
+    .chat-full {
+      background: var(--bgc); border: 1px solid var(--bdr);
+      border-radius: var(--r); overflow: hidden;
+      display: flex; flex-direction: column; height: 580px;
+    }
+
+    /* Chat toolbar */
+    .chat-toolbar {
+      padding: 9px 14px; border-bottom: 1px solid var(--bdr);
+      display: flex; align-items: center; gap: 7px;
+      flex-wrap: wrap; background: var(--bg2);
+    }
+    .toolbar-label {
+      font-family: var(--fd); font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--t3);
+    }
+
+    /* Messages area (larger than floating window) */
+    .chat-full .chat-messages {
+      flex: 1; overflow-y: auto; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+      scrollbar-width: thin; scrollbar-color: var(--bghl) transparent;
+    }
+    .chat-full .chat-messages::-webkit-scrollbar { width: 3px; }
+    .chat-full .chat-messages::-webkit-scrollbar-thumb { background: var(--bghl); border-radius: 3px; }
+    .chat-full .msg .msg-bubble { max-width: 560px; font-size: 0.88rem; }
+
+    /* API key banner inside full page */
+    .api-key-banner {
+      background: linear-gradient(135deg, var(--bg2), var(--bghl));
+      border-bottom: 1px solid var(--bdr);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; flex-shrink: 0;
+    }
+    .api-key-banner.active { background: linear-gradient(135deg,rgba(52,211,153,0.05),rgba(52,211,153,0.02)); border-bottom-color: rgba(52,211,153,0.2); }
+    .akb-icon { font-size: 1rem; }
+    .akb-text { flex: 1; color: var(--t2); }
+    .akb-text strong { color: var(--t1); }
+
+    /* Full-page input row (slightly larger) */
+    .chat-full .chat-input-row {
+      padding: 12px 14px; border-top: 1px solid var(--bdr);
+      display: flex; gap: 9px; flex-shrink: 0;
+      background: var(--bg2);
+    }
+    .chat-full .chat-input {
+      flex: 1; background: var(--bgc); border: 1px solid var(--bdr);
+      border-radius: 50px; padding: 11px 18px;
+      color: var(--t1); font-family: var(--fb); font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .chat-full .chat-input:focus { border-color: var(--acc); box-shadow: 0 0 0 2px var(--accg); }
+    .chat-full .chat-input:disabled { opacity: 0.5; }
+    .chat-full .chat-send {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--grad); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #000; transition: all 0.2s; flex-shrink: 0;
+    }
+    .chat-full .chat-send:hover    { transform: scale(1.1); box-shadow: 0 4px 16px rgba(0,212,255,0.4); }
+    .chat-full .chat-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* How it works card */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    .how-step {
+      background: var(--bg2); border: 1px solid var(--bdr);
+      border-radius: 10px; padding: 14px;
+    }
+    .how-step-n  { font-size: 1.1rem; margin-bottom: 6px; }
+    .how-step-t  { font-family: var(--fd); font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--t1); }
+    .how-step-d  { font-size: 0.73rem; color: var(--t2); line-height: 1.5; }
+
+    @media(max-width:900px) { .chatbot-layout{ grid-template-columns:1fr; } .chat-sidebar{ position:static; } }
+    @media(max-width:600px) { .chatbot-layout{ padding:20px 18px; } .chat-full{ height:480px; } }
+  </style>
+</head>
+<body>
+
+<div class="chatbot-page">
+  <div class="chatbot-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="chat-sidebar page-load">
+
+      <div class="sidebar-section">
+        <h4>PathBot AI</h4>
+        <div class="api-status-card" id="sidebarApiCard">
+          <div class="api-status-title" id="sidebarApiTitle">&#128274; Local Mode</div>
+          <div class="api-status-desc" id="sidebarApiDesc">Using smart fallback responses. Add your Claude API key via &#9881;&#65039; in the chat header to enable full AI.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Quick Topics</h4>
+        <button class="topic-btn" data-q="Tell me about the projects in this portfolio">&#128193; Projects Overview</button>
+        <button class="topic-btn" data-q="How does the AI Project Recommender work?">&#129302; AI Recommender</button>
+        <button class="topic-btn" data-q="Give me career advice for a tech developer">&#128188; Career Advice</button>
+        <button class="topic-btn" data-q="What Python frameworks should I learn in 2025?">&#128013; Python Frameworks</button>
+        <button class="topic-btn" data-q="Explain the machine learning roadmap step by step">&#129504; ML Roadmap</button>
+        <button class="topic-btn" data-q="How do I get my first web developer job?">&#127760; Web Dev Career</button>
+        <button class="topic-btn" data-q="What cybersecurity skills should I learn first?">&#128274; Cybersecurity</button>
+        <button class="topic-btn" data-q="How do I navigate this portfolio website?">&#128506;&#65039; Site Navigation</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Session Stats</h4>
+        <div class="chat-stat"><span class="cs-lbl">Messages sent</span>  <span class="cs-val" id="statMsgs">0</span></div>
+        <div class="chat-stat"><span class="cs-lbl">AI Model</span>       <span class="cs-val" id="statModel">Local</span></div>
+        <div class="chat-stat"><span class="cs-lbl">Status</span>          <span class="cs-val" style="color:var(--em);">&#11044; Online</span></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Actions</h4>
+        <button class="topic-btn" id="pageClearBtn">&#128465;&#65039; Clear Chat History</button>
+        <button class="topic-btn" id="pageExportBtn">&#128229; Export Chat (.txt)</button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CHAT ── -->
+    <div class="chat-main">
+
+      <!-- Header -->
+      <div class="chat-main-header page-load page-load-d1">
+        <div class="cbot-avatar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div style="flex:1;">
+          <h3 style="font-size:1.05rem;margin:0 0 4px;">PathBot AI Assistant</h3>
+          <div class="cbot-status">
+            <span style="width:7px;height:7px;background:var(--em);border-radius:50%;animation:blink 2s ease-in-out infinite;"></span>
+            <span id="pageStatusText">Online &mdash; <span id="pageModelText">Local mode (no API key)</span></span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--fd);font-size:0.65rem;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;">Powered by</div>
+          <div style="font-family:var(--fd);font-size:0.8rem;font-weight:800;" class="grad-text" id="pageModelBrand">Rule-Based NLP</div>
+        </div>
+      </div>
+
+      <!-- Full chat window -->
+      <div class="chat-full page-load page-load-d2">
+
+        <!-- API key banner -->
+        <div class="api-key-banner" id="pageApiBanner">
+          <span class="akb-icon">&#128161;</span>
+          <span class="akb-text" id="pageApiBannerText">
+            <strong>Local mode active.</strong> For full Claude AI responses, click &#9881;&#65039; in the floating chat button (bottom right) to add your API key. The chatbot below shares the same session.
+          </span>
+        </div>
+
+        <!-- Quick suggestions toolbar -->
+        <div class="chat-toolbar">
+          <span class="toolbar-label">Try:</span>
+          <button class="chat-sug" data-q="What projects are featured here?">Projects</button>
+          <button class="chat-sug" data-q="What can you do?">Capabilities</button>
+          <button class="chat-sug" data-q="Give me career advice">Career</button>
+          <button class="chat-sug" data-q="What is the difference between Python and JavaScript?">Python vs JS</button>
+          <button class="chat-sug" data-q="Explain machine learning in simple terms">What is ML?</button>
+        </div>
+
+        <!-- Messages — rendered by shared.js PathBot -->
+        <div class="chat-messages" id="pageMessages" role="log" aria-live="polite"></div>
+
+        <!-- Suggestions bar -->
+        <div class="chat-suggestions-bar" id="pageSugBar"></div>
+
+        <!-- Input -->
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="pageInput"
+            class="chat-input"
+            placeholder="Ask me anything about tech, projects, or careers…"
+            autocomplete="off"
+            maxlength="500"
+            aria-label="Chat message"
+          />
+          <button class="chat-send" id="pageSend" title="Send">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div><!-- /chat-full -->
+
+      <!-- How it works -->
+      <div class="card page-load page-load-d3">
+        <div class="tag" style="margin-bottom:12px;"><span class="tag-dot"></span>Under the Hood</div>
+        <h3 style="margin-bottom:8px;">How PathBot AI Works</h3>
+        <p style="font-size:0.85rem;">PathBot has two operating modes depending on whether an Anthropic API key is provided:</p>
+        <div class="how-grid">
+          <div class="how-step">
+            <div class="how-step-n">&#129302;</div>
+            <div class="how-step-t">Claude AI Mode</div>
+            <div class="how-step-d">When an API key is set, every message is sent to <strong>Claude Haiku</strong> with your conversation history and a portfolio-specific system prompt. Full natural language understanding.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-n">&#129504;</div>
+            <div class="how-step-t">Local Fallback Mode</div>
+            <div class="how-step-d">Without a key, a <strong>keyword-scoring NLP engine</strong> matches your input against 12 intent categories (projects, career, tech, navigation etc.) with realistic delays.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-n">&#128203;</div>
+            <div class="how-step-t">Conversation Memory</div>
+            <div class="how-step-d">The last <strong>10 conversation turns</strong> are sent with each Claude API request, giving the bot full short-term memory within your session.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-step-n">&#128274;</div>
+            <div class="how-step-t">Privacy First</div>
+            <div class="how-step-d">Your API key is stored only in <strong>sessionStorage</strong> — it disappears when you close the tab and is never sent to any server except Anthropic's API directly.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /chat-main -->
+  </div><!-- /chatbot-layout -->
+</div><!-- /chatbot-page -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="display:flex;align-items:center;gap:8px;">
+          <div class="brand-icon">P</div>
+          <span style="font-family:var(--fd);font-size:1.2rem;font-weight:800;">Portfolio</span>
+        </div>
+        <p>Full-stack developer &amp; AI specialist.</p>
+      </div>
+      <div class="footer-col"><h4>Pages</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li><li><a href="recommender.html">AI Recommender</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li><li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>AI Tools</h4><ul>
+        <li><a href="recommender.html">Project Recommender</a></li>
+        <li><a href="chatbot.html">AI Chatbot (Claude)</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul>
+        <li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Portfolio.</span>
+      <span>PathBot &mdash; Claude AI Powered</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ FIX 2 & 3: Single nav-inject.js (flat paths), then shared.js -->
+<script src="nav-inject.js"></script>
+<script src="shared.js"></script>
+
+<script>
+/* ================================================================
+   chatbot.html — Page-level script
+   Wires the full-page chat UI to the PathBot engine in shared.js.
+   Uses window.PathBot.send() so ALL logic (Claude API, fallback,
+   history) lives in one place: shared.js.
+   ================================================================ */
+(function() {
+  'use strict';
+
+  var pageInput  = document.getElementById('pageInput');
+  var pageSend   = document.getElementById('pageSend');
+  var pageMsgBox = document.getElementById('pageMessages');
+  var pageSugBar = document.getElementById('pageSugBar');
+  var msgCount   = 0;
+
+  /* ── Redirect PathBot rendering to the full-page containers ──
+     shared.js uses #chatMessages and #chatSugBar by default
+     (the floating window). We override those getters so
+     PathBot renders into our larger full-page containers.        */
+  function hijackContainers() {
+    /* Monkey-patch getElementById for the two targets */
+    var origGet = document.getElementById.bind(document);
+    document.getElementById = function(id) {
+      if (id === 'chatMessages')   { return pageMsgBox  || origGet(id); }
+      if (id === 'chatSugBar')     { return pageSugBar  || origGet(id); }
+      if (id === 'chatInput')      { return pageInput   || origGet(id); }
+      if (id === 'chatSend')       { return pageSend    || origGet(id); }
+      return origGet(id);
+    };
+  }
+  hijackContainers();
+
+  /* ── Update sidebar stats & API status UI ── */
+  function updateSidebarStatus() {
+    var usingApi = window.PathBot && window.PathBot.isUsingApi();
+    var modelEl  = document.getElementById('statModel');
+    var pageModel = document.getElementById('pageModelText');
+    var brand    = document.getElementById('pageModelBrand');
+    var banner   = document.getElementById('pageApiBanner');
+    var bannerTxt = document.getElementById('pageApiBannerText');
+    var apiCard  = document.getElementById('sidebarApiCard');
+    var apiTitle = document.getElementById('sidebarApiTitle');
+    var apiDesc  = document.getElementById('sidebarApiDesc');
+
+    if (usingApi) {
+      if (modelEl)   { modelEl.textContent   = 'Claude Haiku'; }
+      if (pageModel) { pageModel.textContent  = 'Claude AI active'; }
+      if (brand)     { brand.textContent      = 'Claude AI'; }
+      if (banner)    { banner.classList.add('active'); }
+      if (bannerTxt) { bannerTxt.innerHTML    = '<strong>&#10003; Claude AI active.</strong> Your API key is set. All responses come from Claude Haiku with full conversation memory.'; }
+      if (apiCard)   { apiCard.classList.add('active'); }
+      if (apiTitle)  { apiTitle.innerHTML     = '<span style="color:var(--em);">&#10003; Claude API Active</span>'; }
+      if (apiDesc)   { apiDesc.textContent    = 'Full AI responses via Claude Haiku. Conversation history is maintained for this session.'; }
+    } else {
+      if (modelEl)   { modelEl.textContent   = 'Local'; }
+      if (pageModel) { pageModel.textContent  = 'Local mode (no API key)'; }
+      if (brand)     { brand.textContent      = 'Rule-Based NLP'; }
+      if (apiTitle)  { apiTitle.innerHTML     = '&#128274; Local Mode'; }
+      if (apiDesc)   { apiDesc.textContent    = 'Using smart fallback responses. Add your Claude API key via ⚙ in the chat button to enable full AI.'; }
+    }
+  }
+
+  /* ── Message counter ── */
+  function bumpCounter() {
+    msgCount++;
+    var el = document.getElementById('statMsgs');
+    if (el) el.textContent = msgCount;
+  }
+
+  /* Intercept appendMessage to update counter */
+  var origSend = window.PathBot && window.PathBot.send;
+
+  /* ── Wire send ── */
+  function doSend() {
+    var text = pageInput ? pageInput.value.trim() : '';
+    if (!text) return;
+    if (pageInput) pageInput.value = '';
+    bumpCounter();
+    if (window.PathBot) { window.PathBot.send(text); }
+  }
+
+  if (pageSend)  pageSend.addEventListener('click', doSend);
+  if (pageInput) pageInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
+  });
+
+  /* ── Toolbar quick-sends ── */
+  document.querySelectorAll('.chat-toolbar .chat-sug').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var q = btn.dataset.q || btn.textContent;
+      if (pageInput)  { pageInput.value = ''; }
+      bumpCounter();
+      if (window.PathBot) { window.PathBot.send(q); }
+    });
+  });
+
+  /* ── Sidebar topic buttons ── */
+  document.querySelectorAll('.topic-btn[data-q]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      bumpCounter();
+      if (window.PathBot) { window.PathBot.send(btn.dataset.q); }
+    });
+  });
+
+  /* ── Clear chat ── */
+  var pageClearBtn = document.getElementById('pageClearBtn');
+  if (pageClearBtn) {
+    pageClearBtn.addEventListener('click', function() {
+      if (window.PathBot) { window.PathBot.clear(); }
+      msgCount = 0;
+      var el = document.getElementById('statMsgs');
+      if (el) el.textContent = '0';
+    });
+  }
+
+  /* ── Export chat ── */
+  var pageExportBtn = document.getElementById('pageExportBtn');
+  if (pageExportBtn) {
+    pageExportBtn.addEventListener('click', function() {
+      var history = window.PathBot ? window.PathBot.getHistory() : [];
+      if (!history.length) { alert('No messages to export yet!'); return; }
+
+      var lines = history.map(function(m) {
+        return '[' + (m.role === 'assistant' ? 'PATHBOT' : 'YOU') + ']: ' +
+               m.content.replace(/<[^>]+>/g, '').replace(/\*\*/g, '');
+      });
+      var txt  = '=== PathBot Chat Export ===\nDate: ' + new Date().toLocaleString() + '\n\n' + lines.join('\n\n');
+      var blob = new Blob([txt], { type: 'text/plain' });
+      var url  = URL.createObjectURL(blob);
+      var a    = document.createElement('a');
+      a.href = url; a.download = 'pathbot-chat-' + Date.now() + '.txt';
+      a.click(); URL.revokeObjectURL(url);
+    });
+  }
+
+  /* ── Initial status update + welcome ── */
+  /* Wait for shared.js PathBot to initialise (it runs at end of DOMContentLoaded) */
+  window.addEventListener('load', function() {
+    updateSidebarStatus();
+
+    /* Also update when settings panel saves a key (API key might change) */
+    var saveBtn = document.getElementById('saveApiKeyBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function() {
+        setTimeout(updateSidebarStatus, 100);
+      });
+    }
+    var clearKeyBtn = document.getElementById('clearApiKeyBtn');
+    if (clearKeyBtn) {
+      clearKeyBtn.addEventListener('click', function() {
+        setTimeout(updateSidebarStatus, 100);
+      });
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========================================================
+     PAGE HERO
+======================================================== -->
+<section class="page-hero">
+  <div class="orb orb-1" style="opacity:0.5;"></div>
+  <div class="orb orb-2" style="opacity:0.4;"></div>
+  <div class="container">
+    <div class="page-breadcrumb page-load">Home <span>/</span> Contact</div>
+    <div class="pill page-load page-load-d1"><span class="pill-dot"></span>Get In Touch</div>
+    <h1 class="page-load page-load-d2">
+      Let's Build Something<br><span class="grad-text">Together</span>
+    </h1>
+    <p class="page-load page-load-d3">
+      Have a project idea, job opportunity, or just want to talk tech? I'm always open to interesting conversations.
+    </p>
+  </div>
+</section>
+
+<!-- ========================================================
+     CONTACT GRID
+======================================================== -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info sidebar -->
+      <div class="contact-info-card page-load">
+        <h3 style="margin-bottom:20px;font-size:1rem;">Contact Information</h3>
+
+        <div class="contact-item">
+          <div class="contact-ico">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>student@portfolio.dev</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-ico">💼</div>
+          <div>
+            <h4>LinkedIn</h4>
+            <p>linkedin.com/in/yourhandle</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-ico">🐙</div>
+          <div>
+            <h4>GitHub</h4>
+            <p>github.com/yourhandle</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-ico">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Mumbai, Maharashtra, India</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-ico">⏰</div>
+          <div>
+            <h4>Response Time</h4>
+            <p>Usually within 24 hours</p>
+          </div>
+        </div>
+
+        <!-- Availability badge -->
+        <div style="background:var(--emg);border:1px solid rgba(52,211,153,0.3);border-radius:var(--ri);padding:14px 16px;margin-top:18px;">
+          <div style="display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:0.8rem;font-weight:700;color:var(--em);">
+            <span style="width:8px;height:8px;background:var(--em);border-radius:50%;animation:blink 2s ease-in-out infinite;"></span>
+            Available for Freelance
+          </div>
+          <p style="font-size:0.78rem;color:var(--t2);margin-top:6px;">Open to new projects, especially AI/ML integration and full-stack web development.</p>
+        </div>
+
+        <!-- Social links -->
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+          <a href="#" class="btn btn-ghost btn-sm" style="flex:1;min-width:100px;">GitHub ↗</a>
+          <a href="#" class="btn btn-ghost btn-sm" style="flex:1;min-width:100px;">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-form-card page-load page-load-d2">
+        <h3 style="margin-bottom:6px;font-size:1rem;">Send a Message</h3>
+        <p style="font-size:0.84rem;margin-bottom:28px;border-bottom:1px solid var(--bdr);padding-bottom:20px;">
+          Fill in the form below and I'll get back to you as soon as possible.
+        </p>
+
+        <div id="contactForm">
+          <div class="grid-2" style="gap:16px;">
+            <div class="field">
+              <label for="cName">Full Name *</label>
+              <input type="text" id="cName" placeholder="Rahul Sharma" autocomplete="name" />
+              <span class="err" id="errName"></span>
+            </div>
+            <div class="field">
+              <label for="cEmail">Email Address *</label>
+              <input type="email" id="cEmail" placeholder="rahul@example.com" autocomplete="email" />
+              <span class="err" id="errEmail"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cSubject">Subject *</label>
+            <input type="text" id="cSubject" placeholder="Project collaboration, Job opportunity, Tech question…" />
+            <span class="err" id="errSubject"></span>
+          </div>
+
+          <div class="field">
+            <label for="cType">Enquiry Type</label>
+            <select id="cType">
+              <option value="">Select type (optional)</option>
+              <option value="freelance">Freelance Project</option>
+              <option value="job">Job Opportunity</option>
+              <option value="collab">Open Source Collaboration</option>
+              <option value="mentorship">Mentorship / Advice</option>
+              <option value="tech">Technical Question</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cMsg">Message *</label>
+            <textarea id="cMsg" placeholder="Tell me about your project, what you're looking for, or just say hello…" style="min-height:140px;"></textarea>
+            <span class="err" id="errMsg"></span>
+          </div>
+
+          <!-- Budget field (for freelance) -->
+          <div class="field" id="budgetField" style="display:none;">
+            <label for="cBudget">Estimated Budget (optional)</label>
+            <select id="cBudget">
+              <option value="">Prefer not to say</option>
+              <option value="5k">Under ₹5,000</option>
+              <option value="20k">₹5,000 – ₹20,000</option>
+              <option value="50k">₹20,000 – ₹50,000</option>
+              <option value="1l">₹50,000 – ₹1,00,000</option>
+              <option value="1l+">₹1,00,000+</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:12px 16px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--ri);">
+            <input type="checkbox" id="cAgree" style="width:16px;height:16px;accent-color:var(--acc);cursor:pointer;" />
+            <label for="cAgree" style="font-size:0.8rem;color:var(--t2);cursor:pointer;font-family:var(--fb);text-transform:none;letter-spacing:0;">
+              I agree to being contacted about my enquiry. No spam, ever.
+            </label>
+          </div>
+          <span class="err" id="errAgree" style="display:block;margin-bottom:12px;"></span>
+
+          <button class="btn btn-primary btn-block" id="submitBtn">
+            <span id="submitLabel">Send Message &#128231;</span>
+            <span id="submitSpinner" class="btn-spinner" style="display:none;"></span>
+          </button>
+        </div>
+
+        <!-- Success state -->
+        <div id="successMsg" style="display:none;text-align:center;padding:40px 20px;">
+          <div style="font-size:4rem;margin-bottom:16px;">✅</div>
+          <h3 style="margin-bottom:10px;color:var(--em);">Message Sent!</h3>
+          <p style="font-size:0.92rem;">Thanks for reaching out! I'll get back to you within 24 hours. In the meantime, feel free to explore the projects.</p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+            <a href="projects.html" class="btn btn-outline btn-sm">View Projects</a>
+            <button class="btn btn-ghost btn-sm" id="sendAnotherBtn">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================
+     FAQ
+======================================================== -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag"><span class="tag-dot"></span>FAQ</div>
+      <h2>Frequently Asked <span class="grad-text">Questions</span></h2>
+    </div>
+
+    <div class="faq-list" style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;">
+
+      <div class="faq-item reveal">
+        <button class="faq-q">What types of projects do you take on?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">I specialise in full-stack web applications, AI/ML integrations, data dashboards, and API development. I particularly enjoy projects at the intersection of web and AI.</div>
+      </div>
+
+      <div class="faq-item reveal" style="animation-delay:0.06s;">
+        <button class="faq-q">What is your typical turnaround time?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">For small projects (landing pages, simple APIs): 3-7 days. For medium projects (full-stack apps): 2-4 weeks. For large projects (ML systems, complex platforms): 4-8 weeks. All timelines are discussed upfront.</div>
+      </div>
+
+      <div class="faq-item reveal" style="animation-delay:0.12s;">
+        <button class="faq-q">Do you provide source code and documentation?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes — always. Every project comes with clean, well-commented source code on a private GitHub repository, plus a README with setup instructions and architecture documentation.</div>
+      </div>
+
+      <div class="faq-item reveal" style="animation-delay:0.18s;">
+        <button class="faq-q">What technologies do you use most?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Python (Flask, FastAPI), JavaScript (React, Node.js), PostgreSQL &amp; MongoDB, TensorFlow/PyTorch, Docker, and AWS. I pick the right tool for the job rather than sticking to one stack.</div>
+      </div>
+
+      <div class="faq-item reveal" style="animation-delay:0.24s;">
+        <button class="faq-q">Are you open to long-term collaborations?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Absolutely! I enjoy long-term partnerships where I can truly understand the product and grow with it. Retainer-based arrangements are welcome.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* FAQ */
+.faq-item { border:1px solid var(--bdr); border-radius:var(--ri); overflow:hidden; }
+.faq-q {
+  width:100%; text-align:left;
+  background:var(--bgc); border:none;
+  padding:16px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--fd); font-size:0.9rem; font-weight:700; color:var(--t1);
+  cursor:pointer; transition:all 0.2s;
+}
+.faq-q:hover { background:var(--bgch); color:var(--acc); }
+.faq-q.open  { background:var(--bghl); color:var(--acc); border-bottom:1px solid var(--bdr); }
+.faq-icon { font-size:1.2rem; transition:transform 0.3s; flex-shrink:0; }
+.faq-q.open .faq-icon { transform:rotate(45deg); }
+.faq-a { padding:0 20px; max-height:0; overflow:hidden; transition:max-height 0.3s ease, padding 0.3s ease; font-size:0.88rem; color:var(--t2); line-height:1.7; }
+.faq-a.open { padding:14px 20px; max-height:200px; }
+</style>
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand" style="display:flex;align-items:center;gap:8px;"><div class="brand-icon">P</div><span style="font-family:var(--fd);font-size:1.2rem;font-weight:800;">Portfolio</span></div><p>Full-stack developer & AI specialist.</p></div>
+      <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="recommender.html">AI Recommender</a></li><li><a href="chatbot.html">Chatbot</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>AI Tools</h4><ul><li><a href="recommender.html">Project Recommender</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul><li><a href="#">GitHub</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2024 Portfolio.</span><span>Let's build something great.</span></div>
+  </div>
+</footer>
+
+<script src="nav-inject.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ── Show budget field only for freelance type ── */
+document.getElementById('cType').addEventListener('change', function() {
+  document.getElementById('budgetField').style.display =
+    this.value === 'freelance' ? 'block' : 'none';
+});
+
+/* ── Contact form validation & submission ── */
+document.getElementById('submitBtn').addEventListener('click', function() {
+  var name    = document.getElementById('cName').value.trim();
+  var email   = document.getElementById('cEmail').value.trim();
+  var subject = document.getElementById('cSubject').value.trim();
+  var msg     = document.getElementById('cMsg').value.trim();
+  var agreed  = document.getElementById('cAgree').checked;
+  var valid   = true;
+
+  function setErr(id, txt) { document.getElementById(id).textContent = txt; if(txt) valid=false; }
+
+  setErr('errName',    name.length < 2  ? 'Please enter your name (min 2 characters).' : '');
+  setErr('errEmail',   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '');
+  setErr('errSubject', !subject         ? 'Please enter a subject.' : '');
+  setErr('errMsg',     msg.length < 20  ? 'Please write a message (min 20 characters).' : '');
+  setErr('errAgree',   !agreed          ? 'Please agree to being contacted.' : '');
+
+  if (!valid) return;
+
+  /* Show spinner */
+  document.getElementById('submitLabel').style.opacity  = '0.4';
+  document.getElementById('submitSpinner').style.display = 'inline-block';
+  document.getElementById('submitBtn').disabled = true;
+
+  /* Send to backend API — POST /api/contact */
+  fetch('http://localhost:3000/api/contact', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify({
+      name:    name,
+      email:   email,
+      subject: subject,
+      message: msg,
+      type:    document.getElementById('cType').value || 'general'
+    })
+  })
+  .then(function(response) { return response.json(); })
+  .then(function(data) {
+    document.getElementById('submitLabel').style.opacity   = '1';
+    document.getElementById('submitSpinner').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+
+    if (data.status === 'success') {
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMsg').style.display  = 'block';
+    } else {
+      /* Show server-side validation errors */
+      if (data.errors) {
+        if (data.errors.name)    document.getElementById('errName').textContent    = data.errors.name;
+        if (data.errors.email)   document.getElementById('errEmail').textContent   = data.errors.email;
+        if (data.errors.message) document.getElementById('errMsg').textContent     = data.errors.message;
+      } else {
+        alert('Server error: ' + (data.message || 'Unknown error. Is the backend running?'));
+      }
+    }
+  })
+  .catch(function(err) {
+    document.getElementById('submitLabel').style.opacity   = '1';
+    document.getElementById('submitSpinner').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+    alert('Cannot reach the server.\nMake sure the backend is running:\n  cd backend\n  npm install\n  node server.js');
+  });
+});
+
+/* Send another */
+document.getElementById('sendAnotherBtn') && document.getElementById('sendAnotherBtn').addEventListener('click', function() {
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('successMsg').style.display  = 'none';
+  document.getElementById('submitLabel').style.opacity  = '1';
+  document.getElementById('submitSpinner').style.display = 'none';
+  document.getElementById('submitBtn').disabled = false;
+  ['cName','cEmail','cSubject','cMsg'].forEach(function(id){ document.getElementById(id).value=''; });
+  document.getElementById('cAgree').checked = false;
+  ['errName','errEmail','errSubject','errMsg','errAgree'].forEach(function(id){ document.getElementById(id).textContent=''; });
+});
+
+/* ── FAQ accordion ── */
+document.querySelectorAll('.faq-q').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var answer = btn.nextElementSibling;
+    var isOpen = btn.classList.contains('open');
+    /* Close all */
+    document.querySelectorAll('.faq-q').forEach(function(b){ b.classList.remove('open'); });
+    document
